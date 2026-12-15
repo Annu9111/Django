@@ -19,3 +19,17 @@ def courses(request):
 def course_details(request,course_id):
     return HttpResponse(course_id)
 
+def user_form(request):
+    ans = 0
+    try:
+        # n1 = int(request.GET['num1'])
+        # n2 = int(request.GET['num2'])
+        n1 = int(request.GET.get('num1'))
+        n2 = int(request.GET.get('num2'))
+        ans = n1+n2
+    except:
+        pass
+    return render(request,"userform.html",{'output':ans})
+
+
+
