@@ -25,5 +25,6 @@ urlpatterns = [
     path('courses/',views.courses),
     path('courses/<int:course_id>', views.course_details),
     path('userform/',views.user_form),
+    path('submitForm/',views.submitForm,name="submitForm")
 ]
  
