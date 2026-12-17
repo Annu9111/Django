@@ -3,12 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{title}}</title>
+    <title>title</title>
 </head>
 <body>
-    <h1>Welcome to templates{{data}} </h1>
-    <h2>{{alist}}</h2>
-    {% for i in alist%}
+    <h1>Welcome to templates </h1>
+    <div>
+        {%for n in servicesData%}
+            {{n.service_icon}}
+            {{n.service_title}}
+            {{n.service_des}}
+        {%endfor%}
+    </div>
+
+
+    {% comment %} <h2>{{alist}}</h2> {% endcomment %}
+    {% comment %} {% for i in alist%}
         <div>{{i}}</div>
     {%endfor%}
 
@@ -20,6 +29,6 @@
     {%endfor%}
     {%else%}
         No data found
-    {%endif%}
+    {%endif%} {% endcomment %}
 </body>
 </html>

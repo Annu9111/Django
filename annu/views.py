@@ -1,13 +1,12 @@
 from django.http import HttpResponse,HttpResponseRedirect
 from django.shortcuts import render
 from .forms import usersForm
+from Services.models import Service
 
 def home(request):
+    servicesData = Service.objects.all()
     data = {
-        'title':'Home page',
-        'data':"welcome to this page",
-        'alist':['annu','anu'],
-        'number':[1,2,3,4,5,6],
+        'servicesData':servicesData
     }
     return render(request,"index.html",data)
 
